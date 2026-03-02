@@ -3,9 +3,11 @@ on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+
 permissions:
   contents: read
   packages: write
+
 
 
 jobs:
@@ -13,12 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: image
+        id: img
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}:latest" >> "$GITHUB_OUTPUT"
+
       - uses: docker/build-push-action@v6
         with:
           push: true
+          tags: ${{ steps.img.outputs.name }}
           tags: ghcr.io/${{ github.repository }}:latest
