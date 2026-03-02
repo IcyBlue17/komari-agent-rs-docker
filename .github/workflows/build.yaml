@@ -1,9 +1,8 @@
 name: build-docker-img
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
-
 permissions:
   contents: read
   packages: write
@@ -30,4 +29,3 @@ jobs:
         with:
           push: true
           tags: ${{ steps.img.outputs.name }}
-          tags: ghcr.io/${{ github.repository }}:latest
